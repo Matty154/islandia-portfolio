@@ -1,0 +1,146 @@
+:root {
+    --bg-color: #0f1115;
+    --text-color: #f0f0f0;
+    --accent-color: #00d2ff;
+    --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    /* TUTAJ JEST TWOJE ZDJĘCIE ZORZY */
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('img/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem; /* Trochę mniejszy font na start, żeby się mieścił */
+    letter-spacing: 5px;
+    margin: 20px 0;
+    text-transform: uppercase;
+}
+
+/* Responsywność napisu */
+@media (min-width: 768px) {
+    .hero h1 { font-size: 6rem; }
+}
+
+.subtitle {
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 30px;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    text-decoration: none;
+    transition: 0.3s;
+    border-radius: 30px;
+}
+
+.btn:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* --- SEKCJA TEKSTOWA --- */
+.intro {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+.intro h2 { margin-bottom: 20px; font-size: 2rem; }
+
+/* --- GALERIA --- */
+.gallery {
+    display: grid;
+    /* Automatyczne kolumny */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    grid-auto-flow: dense; /* Ważne: wypełnia luki w kafelkach */
+}
+
+.card {
+    position: relative;
+    height: 300px; /* Domyślna wysokość */
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* Ustawienia dla różnych kształtów zdjęć */
+.tall { 
+    grid-row: span 2; 
+    height: 615px; /* 300px + 300px + 15px gap */
+}
+.wide { 
+    grid-column: span 2; 
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px); /* Efekt rozmycia tła pod napisem */
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+/* Responsywność dla telefonów */
+@media (max-width: 768px) {
+    .wide, .tall { 
+        grid-column: span 1 !important; 
+        grid-row: span 1 !important; 
+        height: 300px !important; 
+    }
+}
